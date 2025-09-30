@@ -1,0 +1,20 @@
+# Check commit message format (optional - you can remove this if you don't want strict commit messages)
+# This ensures commits follow conventional commit format: type(scope): description
+# Examples: feat: add new feature, fix: resolve bug, docs: update readme
+
+commit_regex='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,50}'
+
+if ! grep -qE "$commit_regex" "$1"; then
+    echo "❌ Invalid commit message format!"
+    echo ""
+    echo "Commit message should follow the format: type(scope): description"
+    echo ""
+    echo "Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert"
+    echo "Examples:"
+    echo "  feat: add chat message component"
+    echo "  fix: resolve styling issue"
+    echo "  docs: update installation guide"
+    echo "  style: format code with prettier"
+    echo ""
+    exit 1
+fi

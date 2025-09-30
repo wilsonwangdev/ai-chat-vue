@@ -1,0 +1,31 @@
+{
+  "name": "web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "run-p check-types \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "check-types": "vue-tsc --noEmit -p tsconfig.app.json --composite false",
+    "lint": "eslint . --fix",
+    "clean": "rm -rf dist .turbo"
+  },
+  "dependencies": {
+    "ui": "workspace:*",
+    "vue": "^3.5.12"
+  },
+  "devDependencies": {
+    "@tsconfig/node18": "^18.2.4",
+    "@types/node": "^22.9.1",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "eslint": "^9.15.0",
+    "eslint-config-custom": "workspace:*",
+    "npm-run-all2": "^6.2.6",
+    "tsconfig": "workspace:*",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.1",
+    "vue-tsc": "^2.1.10"
+  }
+}

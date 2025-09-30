@@ -1,0 +1,46 @@
+{
+  "name": "ai-chat-starter",
+  "version": "1.0.0",
+  "description": "A modern AI chat application starter template with Vue, Nuxt, and built-in chat components",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint -- --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md,vue,js,json,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,vue,js,json,css}\"",
+    "type-check": "turbo run check-types",
+    "clean": "turbo run clean && rm -rf node_modules/.cache",
+    "prepare": "husky",
+    "pre-commit": "lint-staged"
+  },
+  "devDependencies": {
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.8"
+  },
+  "lint-staged": {
+    "apps/web/**/*.{js,mjs,cjs,ts,vue}": [
+      "eslint --fix --config apps/web/eslint.config.js",
+      "prettier --write"
+    ],
+    "apps/docs/**/*.{js,mjs,cjs,ts,vue,md}": [
+      "eslint --fix --config apps/docs/eslint.config.js",
+      "prettier --write"
+    ],
+    "packages/ui/**/*.{js,mjs,cjs,ts,vue}": [
+      "eslint --fix --config packages/ui/eslint.config.js",
+      "prettier --write"
+    ],
+    "packages/eslint-config-custom/**/*.{js,mjs,cjs,ts}": [
+      "prettier --write"
+    ],
+    "*.{md,json,css}": [
+      "prettier --write"
+    ]
+  },
+  "packageManager": "pnpm@8.15.6"
+}
